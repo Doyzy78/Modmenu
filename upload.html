@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Mod</title>
+  <style>
+    /* Full viewport background */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden; /* Remove scroll */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('missyou.jpg') no-repeat center center/cover;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+    }
+
+    .form-container {
+      width: 90%;
+      max-width: 500px;
+      padding: 30px;
+      border: 2px solid #00f0ff;
+      border-radius: 20px;
+      background: transparent; /* Transparent to see BG */
+      backdrop-filter: blur(2px); /* slight blur for readability */
+      box-shadow: 0 0 25px #00f0ff, 0 0 50px #0066ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 15px #00f0ff, 0 0 30px #0066ff; }
+      to   { box-shadow: 0 0 25px #00f0ff, 0 0 60px #0066ff; }
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px #00f0ff;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-bottom: 2px solid #00f0ff;
+      outline: none;
+      background: transparent;
+      color: white;
+      font-size: 16px;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      color: white;
+      background: linear-gradient(90deg, #00f0ff, #0066ff);
+      box-shadow: 0 0 15px #00f0ff;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #00f0ff, 0 0 50px #0066ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>🌙 Upload Mod</h1>
+    <form action="upload.php" method="POST" enctype="multipart/form-data">
+      <input type="text" name="title" placeholder="Mod Title" required>
+      <textarea name="description" placeholder="Description" required></textarea>
+      <textarea name="features" placeholder="Features" required></textarea>
+      <input type="text" name="download_link" placeholder="Download Link" required>
+      <input type="text" name="youtube_link" placeholder="YouTube Link">
+      <input type="file" name="mod_image" required>
+      <button type="submit">Upload 🚀</button>
+    </form>
+  </div>
+</body>
+</html>

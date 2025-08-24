@@ -1,0 +1,140 @@
+/* ===== Global Styles ===== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(160deg, #001a1a, #003333, #001a1a);
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .mod-card {
+    width: 45%;
+  }
+}
+
+@media (max-width: 480px) {
+  h1.glow {
+    font-size: 2em;
+  }
+
+  .mod-card {
+    width: 90%;
+  }
+}
+
+/* ===== Glowing Header ===== */
+h1.glow {
+  font-size: 3em;
+  background: linear-gradient(90deg, #7fff7f, #00ffff, #99ffff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: neonText 2.5s ease-in-out infinite;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #7fff7f, 0 0 20px #00ffff;
+}
+
+@keyframes neonText {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== Mods Container ===== */
+.mods-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* ===== Mod Cards ===== */
+.mod-card {
+  background: rgba(0,0,0,0.4);
+  border: 2px solid #7fff7f;
+  border-radius: 15px;
+  width: 220px;
+  padding: 15px;
+  box-shadow: 0 0 20px rgba(127, 255, 127, 0.7), 
+              0 0 10px rgba(0, 255, 255, 0.5);
+  transition: transform 0.3s ease-in-out, 
+              box-shadow 0.3s ease-in-out, 
+              border-color 0.3s ease-in-out;
+}
+
+.mod-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 30px #7fff7f, 
+              0 0 40px #00ffff, 
+              0 0 20px #99ffff;
+  border-color: #00ffff;
+}
+
+.mod-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease-in-out, 
+              box-shadow 0.3s ease-in-out;
+}
+
+.mod-card img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #7fff7f, 0 0 30px #00ffff;
+}
+
+.mod-card h3 {
+  margin: 10px 0 5px 0;
+  font-size: 1.2em;
+  background: linear-gradient(90deg, #7fff7f, #00ffff, #99ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: neonText 2.5s ease-in-out infinite;
+}
+
+.mod-card p {
+  margin: 5px 0;
+  font-weight: bold;
+  color: #ccc;
+}
+
+/* ===== Links ===== */
+.mod-links a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #7fff7f, #00ffff, #99ffff);
+  background-size: 200% 200%;
+  color: #000;
+  font-weight: bold;
+  font-size: 0.85em;
+  text-decoration: none;
+  transition: 0.3s ease-in-out;
+  box-shadow: 0 0 10px #7fff7f;
+  animation: neonBtn 2s ease-in-out infinite;
+}
+
+.mod-links a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #7fff7f, 0 0 40px #00ffff, 0 0 20px #99ffff;
+}
+
+@keyframes neonBtn {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== Empty state ===== */
+.empty-msg {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #aaa;
+}
+    
